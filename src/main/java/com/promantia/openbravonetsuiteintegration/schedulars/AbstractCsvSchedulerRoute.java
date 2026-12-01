@@ -189,7 +189,7 @@ public abstract class AbstractCsvSchedulerRoute extends RouteBuilder {
 
 		String[] fileNameParts = fileName.split("_");
 
-		if (fileNameParts.length < 2 || fileNameParts[1].isEmpty() || !fileNameParts[1].endsWith(".csv")) {
+		if (fileNameParts.length < 2 || fileNameParts[1].isEmpty() || !fileNameParts[2].endsWith(".csv")) {
 			throw new RowValidationException("Unexpected file name format: " + fileName);
 		}
 
