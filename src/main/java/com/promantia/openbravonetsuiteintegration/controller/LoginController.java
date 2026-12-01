@@ -27,7 +27,7 @@ public class LoginController {
 
 	@GetMapping("/login")
 	public String loginPage() {
-		return "redirect:/logs";
+		return "login";
 	}
 
 	@GetMapping("/logs")
