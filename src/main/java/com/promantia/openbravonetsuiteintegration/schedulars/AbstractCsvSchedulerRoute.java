@@ -131,7 +131,13 @@ public abstract class AbstractCsvSchedulerRoute extends RouteBuilder {
 								+ "] Validation failure for file ${header.CamelFileName}: ${exception.message}")
 				.process(exchange -> {
 					String fileName = exchange.getIn().getHeader("CamelFileName", String.class);
-					loggerService.error(getSourceFlowType() + " TO " + getTargetFlowType(), "N/A", "N/A",
+
+					String file = exchange.getIn().getHeader("entityName", String.class);
+					if (file == null || file.isBlank()) {
+						file = "N/A";
+					}
+
+					loggerService.error(getSourceFlowType() + " TO " + getTargetFlowType(), file, "N/A",
 							"Validation failure processing file: " + fileName,
 							exchange.getProperty(Exchange.EXCEPTION_CAUGHT, Exception.class).getMessage());
 				}).handled(false);
@@ -145,7 +151,11 @@ public abstract class AbstractCsvSchedulerRoute extends RouteBuilder {
 								+ "] Unhandled error processing file ${header.CamelFileName}: ${exception.message}")
 				.process(exchange -> {
 					String fileName = exchange.getIn().getHeader("CamelFileName", String.class);
-					loggerService.error(getSourceFlowType() + " TO " + getTargetFlowType(), "N/A", "N/A",
+					String file = exchange.getIn().getHeader("entityName", String.class);
+					if (file == null || file.isBlank()) {
+						file = "N/A";
+					}
+					loggerService.error(getSourceFlowType() + " TO " + getTargetFlowType(), file, "N/A",
 							"Validation failure processing file: " + fileName, "[" + getDirectionLabel()
 									+ "] Unhandled error processing file ${header.CamelFileName}: ${exception.message}");
 				}).handled(false);
