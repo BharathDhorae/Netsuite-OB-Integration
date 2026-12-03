@@ -17,8 +17,8 @@ import com.promantia.openbravonetsuiteintegration.exception.RowValidationExcepti
 @Component
 public class CsvParser {
 
-	private static final CSVFormat CSV_FORMAT = CSVFormat.DEFAULT.builder().setIgnoreSurroundingSpaces(false)
-			.setIgnoreEmptyLines(false).build();
+	private static final CSVFormat CSV_FORMAT = CSVFormat.DEFAULT.builder().setDelimiter(',').setQuote('"')
+			.setIgnoreSurroundingSpaces(false).setIgnoreEmptyLines(false).build();
 
 	/**
 	 * Parse one CSV line/record.
